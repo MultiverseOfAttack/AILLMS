@@ -85,6 +85,7 @@ final class BrowserWindowController: NSWindowController, WKNavigationDelegate, W
         )
         window.title = "IIT (BHU) Varanasi — Learning Management System"
         window.minSize = NSSize(width: 800, height: 560)
+        window.collectionBehavior = [.fullScreenPrimary]
         super.init(window: window)
 
         webView.navigationDelegate = self
@@ -502,6 +503,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let config = WKWebViewConfiguration()
         config.websiteDataStore = .nonPersistent()
         config.preferences.javaScriptCanOpenWindowsAutomatically = true
+        config.preferences.isElementFullscreenEnabled = true
+        config.mediaTypesRequiringUserActionForPlayback = []
 
         let controller = BrowserWindowController(configuration: config, caCert: caCert)
         self.mainController = controller
